@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "42181cd9dc3f39688c089b0d99bdcec28e6b6d670438473c4685bb386e60be24",
-      "source": {
-        "revision": "dade0fcdb81b9019801863cf42b0a5bfd3cba05c",
-        "path": "README.md",
-        "sha256": "b64d8aef74d6a1d1cc44152acbfaa66f95b0854273fd279f83279dc5a436c0bb",
-        "authors": [
-          "Ctibor O. Zizka"
-        ],
-        "locator": "Square sum identity, line 6",
-        "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author."
-      },
       "reading": {
         "en": {
           "statement": "For every $i,k\\ge 1$, $\\sum_{j=0}^{k-1} F_{i+j}^2+F_{i-1}F_i=F_{i+k-1}F_{i+k}$.",
@@ -35,7 +23,43 @@
           "title": "连续斐波那契平方和的端点恒等式",
           "value": "该等式把原条目中的两种成员判据联系起来。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first starting index uses the zeroth Fibonacci number. A singleton block reduces to the recurrence.",
+        "correspondence": {
+          "conclusion": "For every $i,k\\ge 1$, $\\sum_{j=0}^{k-1} F_{i+j}^2+F_{i-1}F_i=F_{i+k-1}F_{i+k}$.",
+          "correspondence": "Moving the earlier product to the left avoids any ambiguity from truncated subtraction.",
+          "definitions": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+          "hypotheses": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+          "reviewer": "site-review-pHAnEaDCIG6S_Bh0IXIAWU-7pSvtDDQu8Kb0XvblzEk",
+          "scope": "Square sum identity, line 6",
+          "source_statement": "Sum_{m=i..i+k-1} F_m^2 = F_(i+k-1)*F_(i+k) - F_(i-1)*F_i."
+        },
+        "dependencies": "The Fibonacci recurrence, sums over finite ranges, natural divisibility and modular residues.",
+        "domains": "Natural Fibonacci indices and positive block lengths. Finite sums use offsets starting at zero.",
+        "evidence": {
+          "audit_sha256": "84b60f9cf886924f59adc59c9584e9533790746acfbac612eadeb1755ce5f961",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3579453b7c617ba68af20798e2e4071b3a946fa5d905f7287d56687dd3143f66"
+        },
+        "nonvacuity": "The block starting at the first index with length two has two unit terms. Length four supplies a test of exclusion.",
+        "preparer": "site-publication-dade0fcdb81b9019801863cf42b0a5bfd3cba05c",
+        "reviewer": "site-review-pHAnEaDCIG6S_Bh0IXIAWU-7pSvtDDQu8Kb0XvblzEk",
+        "source_sha256": "b64d8aef74d6a1d1cc44152acbfaa66f95b0854273fd279f83279dc5a436c0bb",
+        "target_digest": "42181cd9dc3f39688c089b0d99bdcec28e6b6d670438473c4685bb386e60be24"
+      },
+      "source": {
+        "authors": [
+          "Ctibor O. Zizka"
+        ],
+        "locator": "Square sum identity, line 6",
+        "path": "README.md",
+        "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author.",
+        "revision": "dade0fcdb81b9019801863cf42b0a5bfd3cba05c",
+        "sha256": "b64d8aef74d6a1d1cc44152acbfaa66f95b0854273fd279f83279dc5a436c0bb"
+      },
+      "state": "ready",
+      "target_digest": "42181cd9dc3f39688c089b0d99bdcec28e6b6d670438473c4685bb386e60be24"
     }
   }
 }
