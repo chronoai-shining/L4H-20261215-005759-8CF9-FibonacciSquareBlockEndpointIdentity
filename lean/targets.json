@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-005759-8CF9-FibonacciSquareBlockEndpointIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "42181cd9dc3f39688c089b0d99bdcec28e6b6d670438473c4685bb386e60be24",
+      "source": {
+        "revision": "dade0fcdb81b9019801863cf42b0a5bfd3cba05c",
+        "path": "README.md",
+        "sha256": "b64d8aef74d6a1d1cc44152acbfaa66f95b0854273fd279f83279dc5a436c0bb",
+        "authors": [
+          "Ctibor O. Zizka"
+        ],
+        "locator": "Square sum identity, line 6",
+        "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $i,k\\ge 1$, $\\sum_{j=0}^{k-1} F_{i+j}^2+F_{i-1}F_i=F_{i+k-1}F_{i+k}$.",
+          "title": "Endpoint identity for a block of Fibonacci squares",
+          "value": "The equality connects the two membership tests used in the sequence."
+        },
+        "zh": {
+          "statement": "对任意 $i,k\\ge 1$，有 $\\sum_{j=0}^{k-1} F_{i+j}^2+F_{i-1}F_i=F_{i+k-1}F_{i+k}$。",
+          "title": "连续斐波那契平方和的端点恒等式",
+          "value": "该等式把原条目中的两种成员判据联系起来。"
+        }
+      }
+    }
+  }
 }
