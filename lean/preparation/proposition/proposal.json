@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Sum_{m=i..i+k-1} F_m^2 = F_(i+k-1)*F_(i+k) - F_(i-1)*F_i.",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ i k : ℕ, 1 ≤ i → 1 ≤ k →\n    fibBlock i k + Nat.fib (i-1) * Nat.fib i = Nat.fib (i+k-1) * Nat.fib (i+k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-dade0fcdb81b9019801863cf42b0a5bfd3cba05c",
+  "reading": {
+    "en": {
+      "contribution": "Moving the earlier product to the left avoids any ambiguity from truncated subtraction.",
+      "credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author.",
+      "motivation": "The equality connects the two membership tests used in the sequence.",
+      "statement": "For every $i,k\\ge 1$, $\\sum_{j=0}^{k-1} F_{i+j}^2+F_{i-1}F_i=F_{i+k-1}F_{i+k}$.",
+      "title": "Endpoint identity for a block of Fibonacci squares"
+    },
+    "zh": {
+      "contribution": "将较早的端点乘积移到左边，避免自然数减法截断。",
+      "credit": "整数数列在线百科全书 A403235，二〇二六年十二月第十五版，条目作者为 Ctibor O. Zizka。",
+      "motivation": "该等式把原条目中的两种成员判据联系起来。",
+      "statement": "对任意 $i,k\\ge 1$，有 $\\sum_{j=0}^{k-1} F_{i+j}^2+F_{i-1}F_i=F_{i+k-1}F_{i+k}$。",
+      "title": "连续斐波那契平方和的端点恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-005759-8CF9-FibonacciSquareBlockEndpointIdentity",
+  "review_scope": {
+    "boundary_cases": "The first starting index uses the zeroth Fibonacci number. A singleton block reduces to the recurrence.",
+    "correspondence": {
+      "conclusion": "For every $i,k\\ge 1$, $\\sum_{j=0}^{k-1} F_{i+j}^2+F_{i-1}F_i=F_{i+k-1}F_{i+k}$.",
+      "correspondence": "Moving the earlier product to the left avoids any ambiguity from truncated subtraction.",
+      "definitions": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+      "hypotheses": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+      "reviewer": "site-review-pHAnEaDCIG6S_Bh0IXIAWU-7pSvtDDQu8Kb0XvblzEk",
+      "scope": "Square sum identity, line 6",
+      "source_statement": "Sum_{m=i..i+k-1} F_m^2 = F_(i+k-1)*F_(i+k) - F_(i-1)*F_i."
+    },
+    "dependencies": "The Fibonacci recurrence, sums over finite ranges, natural divisibility and modular residues.",
+    "domains": "Natural Fibonacci indices and positive block lengths. Finite sums use offsets starting at zero.",
+    "nonvacuity": "The block starting at the first index with length two has two unit terms. Length four supplies a test of exclusion.",
+    "preparer": "site-publication-dade0fcdb81b9019801863cf42b0a5bfd3cba05c",
+    "reviewer": "site-review-pHAnEaDCIG6S_Bh0IXIAWU-7pSvtDDQu8Kb0XvblzEk",
+    "source_sha256": "b64d8aef74d6a1d1cc44152acbfaa66f95b0854273fd279f83279dc5a436c0bb",
+    "target_digest": "42181cd9dc3f39688c089b0d99bdcec28e6b6d670438473c4685bb386e60be24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ctibor O. Zizka"
+    ],
+    "locator": "Square sum identity, line 6",
+    "path": "README.md",
+    "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author.",
+    "revision": "dade0fcdb81b9019801863cf42b0a5bfd3cba05c",
+    "sha256": "b64d8aef74d6a1d1cc44152acbfaa66f95b0854273fd279f83279dc5a436c0bb"
+  },
+  "source_digest": "b64d8aef74d6a1d1cc44152acbfaa66f95b0854273fd279f83279dc5a436c0bb",
+  "sources": {
+    "README.md": {
+      "sha256": "b64d8aef74d6a1d1cc44152acbfaa66f95b0854273fd279f83279dc5a436c0bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fibBlock (i k : ℕ) : ℕ :=\n  ∑ j ∈ Finset.range k, Nat.fib (i + j) ^ 2\n\ndef hasBlock (k : ℕ) : Prop :=\n  1 ≤ k ∧ ∃ i : ℕ, 1 ≤ i ∧ k ∣ fibBlock i k\n\ndef wishpool_target_prop : Prop :=\n  ∀ i k : ℕ, 1 ≤ i → 1 ≤ k →\n    fibBlock i k + Nat.fib (i-1) * Nat.fib i = Nat.fib (i+k-1) * Nat.fib (i+k)\n",
+    "state": "preparing",
+    "target_digest": "42181cd9dc3f39688c089b0d99bdcec28e6b6d670438473c4685bb386e60be24"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k equal to 1 it reads the square at i plus the product at i minus 1 and i equals the product at i and i plus 1, the recurrence times the term at i.",
+      "clause": "source-claim",
+      "conclusion": "The block sum plus the product at i minus 1 and i equals the product at i plus k minus 1 and i plus k, the entry's equation rearranged without subtraction.",
+      "definitions": "fibBlock i k is the sum over j below k of the square of Nat.fib of i plus j, the sum from i to i plus k minus 1 of the entry, with Nat.fib the standard Fibonacci numbers.",
+      "dependencies": "Only Nat.fib, its recurrence and finite sums from Mathlib, proved by induction on k using the recurrence at the right endpoint.",
+      "hypotheses": "Only positivity of i and k. With i at least 1 the index i minus 1 is a genuine natural number and the identity needs nothing else.",
+      "nonvacuity": "Every pair of positive indices is an instance, for example i equal to 3 and k equal to 10 gives the worked example of line 10.",
+      "quantifiers": "Universal over i at least 1 and k at least 1, matching the summation range from i to i plus k minus 1 for positive lengths in the entry.",
+      "scope_and_credit": "The target covers the identity of line 6 only. The source and credit name Ctibor O. Zizka as author of revision 15, which matches the author line of the entry; the edition gives no proof, so no prior solution role is needed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3579453b7c617ba68af20798e2e4071b3a946fa5d905f7287d56687dd3143f66",
+  "repository": "lean4human/L4H-20261215-005759-8CF9-FibonacciSquareBlockEndpointIdentity",
+  "reviewer_operation": "site-review-pHAnEaDCIG6S_Bh0IXIAWU-7pSvtDDQu8Kb0XvblzEk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Line 6 makes one identity claim for every starting index and length, and the Lean target is that identity with the earlier product added on the left.",
+  "source_digest": "b64d8aef74d6a1d1cc44152acbfaa66f95b0854273fd279f83279dc5a436c0bb",
+  "target_id": "proposition"
+}
